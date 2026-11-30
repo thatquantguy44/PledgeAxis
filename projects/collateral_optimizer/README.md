@@ -1,9 +1,9 @@
 # Collateral Optimizer
 
 An independently installable, offline post-trade collateral allocation model.
-It lives in InventoryBallast for now but imports no InventoryBallast or
-QuantMeridian modules. See the [approved spec](../../specs/0023-standalone-collateral-optimizer/spec.md)
-and [retained roadmap](../../specs/0023-standalone-collateral-optimizer/roadmap.md).
+It lives in PledgeAxis and imports no InventoryBallast or QuantMeridian
+modules. See the [PledgeAxis release workflow](../../docs/RELEASES.md) and
+[transfer provenance](../../docs/PORT_PROVENANCE.md).
 The [guided demo](DEMO.md) explains the five scenarios and generated artifacts.
 The [model white paper](WHITEPAPER.md) explains its objective, constraints and limits.
 
@@ -28,5 +28,5 @@ not an LCR or NSFR calculation. The target is a recommendation, not a settlement
 instruction. No real market data, credentials or network connection is used.
 
 The contract and output version are `1.0`; the distribution version is `0.1.0`.
-The model currently supports LP and MIP only. Later capabilities and their
-prerequisites are tracked in the roadmap rather than inferred from this demo.
+The model currently supports LP and MIP only. Later capabilities require a
+separately approved PledgeAxis release and integration design.

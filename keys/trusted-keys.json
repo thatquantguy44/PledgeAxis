@@ -1,0 +1,9 @@
+{
+  "keys": [],
+  "policy": {
+    "compromise_response": "Revoke the compromised key, register a replacement active key, and require a reviewed QuantMeridian binding update.",
+    "rollback": "A historical image may be redeployed only with its embedded signed manifest and public key.",
+    "rotation": "Register a new active key before retiring the prior key."
+  },
+  "schema": "pledgeaxis-trusted-keys/v1"
+}

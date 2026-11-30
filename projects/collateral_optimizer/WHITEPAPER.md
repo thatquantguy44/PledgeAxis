@@ -77,6 +77,6 @@ liquidity can raise cost, and why an undercovered current posting is not a
 valid savings baseline. The model is suitable as an offline decision component
 for a later QuantMeridian Collateral service. Authoritative holdings, locks,
 prices, agreements, legal authority, settlement state and approval workflow
-must be integrated before any live recommendation is acted on. The
-[roadmap](../../specs/0023-standalone-collateral-optimizer/roadmap.md) records
-pre-trade IM, compression, regulation, stochastic planning and integration.
+must be integrated before any live recommendation is acted on. Pre-trade IM,
+compression, regulation, stochastic planning and integration require separately
+approved PledgeAxis release and integration designs.

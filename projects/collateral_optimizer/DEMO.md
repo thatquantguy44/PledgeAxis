@@ -35,5 +35,5 @@ the 30-day USD cost difference from baseline. Its `savings_usd` is present only
 when the scenario's current pledges independently pass the same hard checks.
 
 The demo makes no settlement instruction, LCR/NSFR determination, pre-trade IM
-estimate, or forecast. Those capabilities and their data gates are in the
-[roadmap](../../specs/0023-standalone-collateral-optimizer/roadmap.md).
+estimate, or forecast. Those capabilities require a separately approved
+PledgeAxis release and integration design.
