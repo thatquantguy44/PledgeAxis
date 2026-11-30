@@ -1,0 +1,29 @@
+{
+  "archive": {
+    "normalization": "sorted paths, mode 0644, ZIP_DEFLATED level 9",
+    "source_date_epoch": 1792286799
+  },
+  "builder_image": {
+    "platform": "linux/amd64",
+    "reference": "docker.io/library/python:3.12.14-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f"
+  },
+  "minisign": {
+    "required_command": "minisign",
+    "required_version": "0.11.x",
+    "state": "operator-provisioned"
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": "3.12.14"
+  },
+  "schema": "pledgeaxis-toolchain-lock/v1",
+  "target": "linux/amd64",
+  "vector_runner": {
+    "implementation": "projects/collateral_optimizer/src",
+    "version": "1"
+  },
+  "wheel_builder": {
+    "implementation": "scripts/release.py",
+    "version": "1"
+  }
+}

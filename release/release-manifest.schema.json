@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "capabilities": {"type": "object"},
+    "compatibility_vector_sha256": {"pattern": "^[a-f0-9]{64}$", "type": "string"},
+    "distribution": {"const": "collateral-optimizer"},
+    "entry_point": {"const": "collateral_optimizer.cli:main"},
+    "key_id": {"minLength": 1, "type": "string"},
+    "model_lock_sha256": {"pattern": "^[a-f0-9]{64}$", "type": "string"},
+    "model_sbom_sha256": {"pattern": "^[a-f0-9]{64}$", "type": "string"},
+    "package_version": {"const": "0.1.0"},
+    "release_id": {"pattern": "^[a-f0-9]{64}$", "type": "string"},
+    "repository": {"const": "thatquantguy44/PledgeAxis"},
+    "result_schema_version": {"const": "1.0"},
+    "schema": {"const": "pledgeaxis-release/v1"},
+    "snapshot_schema_version": {"const": "1.0"},
+    "source_digest_sha256": {"pattern": "^[a-f0-9]{64}$", "type": "string"},
+    "source_files": {
+      "additionalProperties": {"pattern": "^[a-f0-9]{64}$", "type": "string"},
+      "type": "object"
+    },
+    "source_revision": {"pattern": "^[a-f0-9]{40}$", "type": "string"},
+    "subdirectory": {"const": "projects/collateral_optimizer"},
+    "toolchain": {"type": "object"},
+    "wheel_sha256": {"pattern": "^[a-f0-9]{64}$", "type": "string"}
+  },
+  "required": [
+    "schema", "repository", "subdirectory", "source_revision", "source_files",
+    "source_digest_sha256", "distribution", "package_version", "entry_point",
+    "snapshot_schema_version", "result_schema_version", "capabilities",
+    "wheel_sha256", "model_lock_sha256", "model_sbom_sha256",
+    "compatibility_vector_sha256", "toolchain", "key_id", "release_id"
+  ],
+  "type": "object"
+}

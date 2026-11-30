@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "collateral-optimizer"
+version = "0.1.0"
+description = "Standalone post-trade collateral allocation and substitution model"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7", "numpy>=1.26", "scipy>=1.13"]
+
+[project.scripts]
+collateral-optimizer = "collateral_optimizer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/collateral_optimizer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

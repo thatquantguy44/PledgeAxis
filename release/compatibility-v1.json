@@ -1,0 +1,42 @@
+{
+  "result_schema_version": "1.0",
+  "scenarios": [
+    {
+      "input_sha256": "b82f553b43d962eb6b65cfcb4abf7a6fd7e0ae41474168ea838ffa46da851ea0",
+      "result_sha256": "79f9601b26f4a74609b4632d9a180c02d546e79726ee622460edf81f1981f818",
+      "scenario_id": "baseline",
+      "status": "optimal",
+      "verified": true
+    },
+    {
+      "input_sha256": "87a70abb1e266138b1578037529af0da9b7c86aa8ad10325ec15c7cecd6dde5c",
+      "result_sha256": "fb23f03115d8889cfbeaa3187ddf3c6b5ff4275fe6524a53d1b1c5f199abcded",
+      "scenario_id": "margin_spike",
+      "status": "optimal",
+      "verified": true
+    },
+    {
+      "input_sha256": "7caf846072b9d929de3c42b1287a244fa2b74ea2e8e20999d9d63c1468af2e0d",
+      "result_sha256": "3ae08fd52d29dd14dc31068536f0114e9cbe5905b72674ba4844c27c9b493363",
+      "scenario_id": "liquidity_scarcity",
+      "status": "optimal",
+      "verified": true
+    },
+    {
+      "input_sha256": "1a5d15be9b5e71ca5b4673754565b9a0b976d22d5ae5af31f33ae6a2a1fd48a2",
+      "result_sha256": "e5da460e69a98dc17ff6753b0e3809d9de88ab14bb2f54d77d65f826c5d77988",
+      "scenario_id": "cutoff_and_fees",
+      "status": "optimal",
+      "verified": true
+    },
+    {
+      "input_sha256": "7b012524e6287b678cc318d51b794b20373758dffa532044c01a00af67bb3cd9",
+      "result_sha256": "845e40568a2f28ddfd0f7717530d418281846f969759b5e741eafff08e1c5370",
+      "scenario_id": "infeasible_stress",
+      "status": "infeasible",
+      "verified": false
+    }
+  ],
+  "schema": "pledgeaxis-compatibility-v1",
+  "snapshot_schema_version": "1.0"
+}

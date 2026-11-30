@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "result_schema_version": {"const": "1.0"},
+    "scenarios": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "input_sha256": {"pattern": "^[a-f0-9]{64}$", "type": "string"},
+          "result_sha256": {"pattern": "^[a-f0-9]{64}$", "type": "string"},
+          "scenario_id": {"type": "string"},
+          "status": {"enum": ["optimal", "infeasible"]},
+          "verified": {"type": "boolean"}
+        },
+        "required": ["scenario_id", "input_sha256", "result_sha256", "status", "verified"],
+        "type": "object"
+      },
+      "minItems": 5,
+      "type": "array"
+    },
+    "schema": {"const": "pledgeaxis-compatibility-v1"},
+    "snapshot_schema_version": {"const": "1.0"}
+  },
+  "required": ["schema", "snapshot_schema_version", "result_schema_version", "scenarios"],
+  "type": "object"
+}
