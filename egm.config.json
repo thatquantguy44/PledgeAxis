@@ -1,0 +1,7 @@
+{
+  "schema": "pledgeaxis-egm-config/v1",
+  "repository_full_name": "thatquantguy44/PledgeAxis",
+  "maintenance_owner": null,
+  "source_lock": "vendor/egm.lock.json",
+  "update_policy": "manual-reviewed"
+}

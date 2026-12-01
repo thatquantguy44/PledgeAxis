@@ -1,0 +1,11 @@
+---
+description: Shared PledgeAxis coding-agent instructions and EGM routing.
+alwaysApply: true
+---
+
+Read `AGENTS.md` and `docs/AGENT_WORKFLOW.md` at the repository root.
+Use `vendor/egm` for canonical EGM resources, and read its `docs/cursor.md`
+before invocation. This rule does not register native reviewer agents or prove
+isolation. Follow the host setup and capability checks in the shared workflow.
+
+EGM artifact directory: .egm

@@ -25,3 +25,10 @@ An authorized operator must register an active public minisign key in
 `keys/trusted-keys.json` and retain the private key outside this repository
 before a signed promotion is possible. The repository deliberately ships with
 no active key and no private material.
+
+## Coding agents
+
+Start with [AGENTS.md](AGENTS.md). The repository includes a pinned, offline
+Elephant-Goldfish Model package for design and independent review; see
+[agent setup and workflow](docs/AGENT_WORKFLOW.md) for host entry points,
+invocation, provenance and verification limits.

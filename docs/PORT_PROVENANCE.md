@@ -10,10 +10,9 @@ frozen historical reference, not a fallback or synchronization peer.
   `f121c44d62af3064750f36156bbda37d50c8d40b`
 * QuantMeridian historical pin:
   `eb74850a0f972ca9e1f40558ecd7909d3e76e6b3`
-* PledgeAxis extraction commit: recorded by `tests/test_transfer.py` after
-  this branch is committed.
-* PledgeAxis ownership-and-release commit: recorded by
-  `tests/test_transfer.py` after this branch is committed.
+* PledgeAxis extraction commit: `b75bc50d4e1fda5757fd65872895c51dd5a480c0`.
+* PledgeAxis ownership-and-release commit:
+  `d42317a49758fe57e7753d35fd8fd21389e8e602`.
 
 The historical QuantMeridian pin is a descendant of the InventoryBallast
 extraction revision. The transfer criterion is the path, mode, and SHA-256
@@ -44,8 +43,20 @@ All files have Git mode `100644`.
 Commit 1 creates exactly the 13 paths above. Commit 2 may change only
 `README.md`, `DEMO.md`, and `WHITEPAPER.md` inside the imported tree, and
 only to point ownership and reference links at PledgeAxis. Python, package
-metadata, and the original acceptance suite remain byte-identical. The transfer
-test enforces those rules from Git trees.
+metadata, and the original acceptance suite remain byte-identical **at that
+historical boundary**. The transfer test enforces those rules against the two
+pinned Git trees and checks that the ownership commit remains an ancestor of
+HEAD. It also verifies every original extraction blob and mode.
+
+Subsequent PledgeAxis commits may evolve model code, metadata and acceptance
+tests. Historical provenance is not a permanent freeze of HEAD. Validate current
+behavior using the current optimizer acceptance suite and root release tests;
+validate released contents against the resolved release commit and manifest.
+Do not repin the historical commits or original blob table to accommodate new
+code. Model changes must follow the mandatory design and independent review
+policy in [AGENTS.md](../AGENTS.md). A regression fixture commits a model change
+in a disposable clone to prove forward development preserves the historical
+checks, while a false ownership baseline with changed bytes is still rejected.
 
 Generated bundles, wheels, SBOMs, signatures, and promotion records stay
 outside Git.
