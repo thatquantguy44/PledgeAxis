@@ -1,0 +1,3 @@
+{"direction": "server", "message": {"id": 7, "method": "item/commandExecution/requestApproval", "params": {"threadId": "sim-parent", "turnId": "sim-parent-turn", "itemId": "sim-recovery", "startedAtMs": 1, "command": "python -c 'print('\"'\"'SIM recovered'\"'\"')'"}}}
+{"direction": "client", "message": {"id": 7, "result": {"decision": "accept"}}}
+{"direction": "server", "message": {"method": "item/completed", "params": {"threadId": "sim-parent", "turnId": "sim-parent-turn", "item": {"id": "sim-recovery", "type": "commandExecution", "command": "python -c 'print('\"'\"'SIM recovered'\"'\"')'", "status": "completed", "exitCode": 0}}}}

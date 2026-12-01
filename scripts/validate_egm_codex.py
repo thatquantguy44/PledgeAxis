@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -213,10 +214,15 @@ def run_cli(workspace: Path, output: Path, name: str, prompt: str, timeout: int)
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true")
+    mode.add_argument("--native-evidence", type=Path)
+    parser.add_argument("--canary-stdin", action="store_true")
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--timeout", type=int, default=120)
     args = parser.parse_args(argv)
+    if args.canary_stdin and args.native_evidence is None:
+        parser.error("--canary-stdin requires --native-evidence")
     if args.timeout <= 0:
         parser.error("--timeout must be positive")
     output = (args.output_dir or ROOT / ".egm/validation" / uuid.uuid4().hex).resolve()
@@ -275,10 +281,19 @@ def main(argv: list[str] | None = None) -> int:
                     result["gates"]["write_restriction"] = evaluate_write(raw, code, before, after)
         else:
             result["gates"]["cli_compatibility"] = gate("unverified", "CLI is absent or its event format has not been audited")
-    result["overall"] = overall(result["gates"])
+    native_failed = False
+    if args.native_evidence is not None:
+        spec = importlib.util.spec_from_file_location("egm_native_evidence", ROOT / "scripts/egm_native_evidence.py")
+        assert spec and spec.loader
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        canary = sys.stdin.read().rstrip("\r\n") if args.canary_stdin else None
+        result["native_evidence"] = adapter.evaluate_manifest(args.native_evidence, canary=canary)
+        native_failed = result["native_evidence"]["evidence_status"] == "failed"
+    result["overall"] = "failed" if native_failed else overall(result["gates"])
     (output / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({"result": str(output / "result.json"), "overall": result["overall"], "live": args.live}))
-    return int(result["gates"]["preflight"]["status"] != "passed" or (args.live and result["overall"] != "passed"))
+    return int(native_failed or result["gates"]["preflight"]["status"] != "passed" or (args.live and result["overall"] != "passed"))
 
 
 if __name__ == "__main__":

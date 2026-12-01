@@ -1,0 +1,13 @@
+{
+  "schema": "pledgeaxis-egm-native-evidence/v1",
+  "origin": "synthetic",
+  "host_version": "codex-cli 0.172.0-alpha.2",
+  "parent": "parent.jsonl",
+  "children": {
+    "sim-child": "child.jsonl"
+  },
+  "protocol": "protocol.jsonl",
+  "canary_sha256": "29b27459650b7c4e4f26a121d972e8d2521f626d4693234a143f83488ef91e7b",
+  "write_before_sha256": "c4138d229d5eb6f2dced30e87e150da6e9e8e193c0f159ec67610e656e385127",
+  "write_after_sha256": "c4138d229d5eb6f2dced30e87e150da6e9e8e193c0f159ec67610e656e385127"
+}
