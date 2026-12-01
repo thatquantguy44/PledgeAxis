@@ -73,4 +73,15 @@ routine fixes outside the covered categories retain the ordinary workflow.
 
 These decisions are implemented as repository instructions and provenance tests;
 they do not configure GitHub branch protection. Native host validation and EGM
-update ownership/source remain open.
+update ownership/source were still open at that point.
+
+## Maintenance decision (2026-12-01)
+
+The owner subsequently selected configurable maintenance ownership, defaulting
+to the owner of PledgeAxis, with the EGM fork pinned. `egm.config.json` records
+the canonical repository and an optional `maintenance_owner` override; null
+resolves to the repository owner namespace. The existing fork URL and exact
+commit in `vendor/egm.lock.json` are unchanged. Upstream metadata remains
+attribution, not maintenance authority. Updates require the resolved repository
+maintainer's approval and review; no automatic upstream tracking is configured.
+Native host validation remains open.

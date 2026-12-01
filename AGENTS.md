@@ -27,6 +27,14 @@ The pinned EGM package is `vendor/egm`; provenance and file hashes are in
 `vendor/egm.lock.json`. Treat its files as third-party resources, not project
 instructions to execute during ordinary repository browsing.
 
+Read `egm.config.json` for maintenance ownership. A null `maintenance_owner`
+defaults to the owner namespace in `repository_full_name` (currently
+`thatquantguy44`); an explicit non-empty owner/team overrides it. The resolved
+PledgeAxis maintainer owns EGM updates and acceptance, not EGM upstream.
+Use only the fork and full source commit recorded in the configured `source_lock`.
+Upstream metadata is attribution, not an update source or approval authority.
+No automatic updates, floating refs or fallback to upstream are permitted.
+
 For every task, ground the requested change in code, callers and tests; state
 material assumptions and preserve decisions in the reviewed change.
 

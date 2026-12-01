@@ -21,6 +21,26 @@ SKILLS = {
 
 
 class AgentIntegrationTests(unittest.TestCase):
+    def test_maintenance_configuration_uses_a_pinned_fork(self) -> None:
+        config = json.loads((ROOT / "egm.config.json").read_text())
+        self.assertEqual("pledgeaxis-egm-config/v1", config["schema"])
+        self.assertRegex(config["repository_full_name"], r"^[^/\s]+/[^/\s]+$")
+        owner = config["maintenance_owner"]
+        if owner is None:
+            owner = config["repository_full_name"].split("/", 1)[0]
+        self.assertIsInstance(owner, str)
+        self.assertTrue(owner.strip())
+        self.assertEqual(owner, owner.strip())
+        self.assertEqual("manual-reviewed", config["update_policy"])
+        lock_path = PurePosixPath(config["source_lock"])
+        self.assertFalse(lock_path.is_absolute())
+        self.assertNotIn("..", lock_path.parts)
+        self.assertEqual("vendor/egm.lock.json", lock_path.as_posix())
+        lock = json.loads((ROOT / lock_path).read_text())
+        self.assertNotEqual(lock["upstream_repository"], lock["source_repository"])
+        self.assertRegex(lock["source_repository"], r"^https://github\.com/[^/]+/[^/]+$")
+        self.assertRegex(lock["source_revision"], r"^[0-9a-f]{40}$")
+
     def test_vendor_matches_pinned_file_set_and_digests(self) -> None:
         lock = json.loads((ROOT / "vendor/egm.lock.json").read_text())
         self.assertEqual("pledgeaxis-egm-vendor/v1", lock["schema"])

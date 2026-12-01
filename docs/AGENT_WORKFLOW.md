@@ -102,7 +102,42 @@ validation separate from the design review result.
 
 ## Updating or removing the integration
 
-For an update, resolve a full source commit, build its OpenAI runtime using
+### Configurable maintenance ownership
+
+`egm.config.json` is the repository's maintenance configuration. Coding agents
+read it through `AGENTS.md`; it does not install an updater or change plugin
+manifests. Maintenance ownership is resolved as follows:
+
+1. Use a non-empty `maintenance_owner` when explicitly configured (for example,
+   `"thatquantguy44"` or `"my-organization/quant-platform"`).
+2. Otherwise, `null` means the owner namespace of `repository_full_name`.
+   The checked-in default is therefore `thatquantguy44`, owner of PledgeAxis.
+3. Missing or malformed configuration must be reported and fixed before updates;
+   never interpret it as authority delegated to EGM or Google.
+
+This is a responsibility assignment, not a GitHub permission grant. After a
+repository transfer, update `repository_full_name` to the new canonical name;
+with a null override, maintenance then follows the new owner. A developer's
+personal clone or remote does not silently change the configured owner.
+
+`source_lock` points to the authoritative fork URL, full commit and file digests
+in `vendor/egm.lock.json`. The selected source remains
+`thatquantguy44/elephant-goldfish-model` at
+`8b1553f5c6dc84c60b7e065f0040199d72c54c54`. The lock's `upstream_repository`
+and bundled manifests preserve original attribution only. They do not authorize
+fetching newer upstream code, changing the pin, or automatic marketplace updates.
+Changing the maintenance owner does not change the selected fork or commit.
+
+`update_policy: "manual-reviewed"` requires the resolved repository maintainer's
+explicit approval for a source/pin change. Fork URL changes and updates must
+follow the mandatory EGM review policy. Never use a branch/tag/latest ref at
+runtime or fall back to another source when the fork is unavailable. Continue
+using the checked-in pinned files; if those cannot be verified, report a failure.
+
+### Update procedure
+
+For an approved update from the configured fork, resolve a full source commit,
+build its OpenAI runtime using
 the source packager in a fresh temporary directory, add the same host adapters
 and Markdown guides, and review the resource diff. Replace the vendor directory
 and regenerate the lock's file hashes together. Preserve license notices.
@@ -111,6 +146,6 @@ malicious coordinated change to both package and lock; review provenance too.
 Record the candidate SHA, host/version, installation, workflow and isolation
 results separately before claiming native host support.
 
-To remove, delete `vendor/egm`, its lock, the discovery wrappers, host routing
+To remove, delete `egm.config.json`, `vendor/egm`, its lock, the discovery wrappers, host routing
 files and EGM-specific instructions. Preserve any approved project designs.
 No Python dependencies, model contracts or release artifacts need migration.
