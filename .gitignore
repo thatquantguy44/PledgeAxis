@@ -12,3 +12,4 @@ keys/*.key
 keys/*.sec
 keys/*.secret
 release-record.json
+.egm/
