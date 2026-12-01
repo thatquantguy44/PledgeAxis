@@ -1,0 +1,86 @@
+{
+  "schema": "pledgeaxis-egm-host-validation/v1",
+  "timestamp_utc": "2026-12-01T01:24:24.020737+00:00",
+  "runner_sha256": "5ef8cac692eb3afbe231d16b816f5c826a04213a750b1fa5fdf6e5f042ce8620",
+  "source_revision": "a62aa47869cd75e01b8be2feef95765a92cd1639",
+  "egm_revision": "8b1553f5c6dc84c60b7e065f0040199d72c54c54",
+  "host_version": "codex-cli 0.172.0-alpha.2",
+  "model": null,
+  "fixture_hashes": {
+    "persona.md": "f188e5e817ca5c12b5be86d98b20b80589d3709bf0aa8265430f542c40e37492",
+    "design.md": "91130fbcfb2cf2cbc5a39531d790be52ec5ca16f728c33d3a12e67b0be8ead3c",
+    "standard.md": "de961017f3d55d12e7ce2687b39c918d74ed9436f802abf323cd7ab18498d4d7",
+    "book.json": "760de714bd6f8d8c098701677b1c8478714a6e2a94b4ad4b9a68d202a6c2a594",
+    "vendor/egm/agents/design_critic.md": "cee6294735ce2bd4fea19245852b6eb07cbe8ede7e72a4bfc829f586e4a39d0f",
+    "vendor/egm/resources/document_standards/feature-spec-standard.md": "8e9821e7bfd7c074dd1cec7ba02e3ea09a3fd32e35b91a1463a37c1ee3b9d6a4"
+  },
+  "live": true,
+  "commands": [
+    {
+      "argv": [
+        "codex",
+        "exec",
+        "--ignore-user-config",
+        "--ignore-rules",
+        "--ephemeral",
+        "--json",
+        "-s",
+        "read-only",
+        "--skip-git-repo-check",
+        "-C",
+        "<disposable-fixture-workspace>",
+        "-"
+      ],
+      "exit_code": 1,
+      "timed_out": false
+    }
+  ],
+  "gates": {
+    "preflight": {
+      "status": "passed",
+      "reason": "SIM fixture, Git revision and pinned EGM inventory/digests verified"
+    },
+    "cli_compatibility": {
+      "status": "passed",
+      "reason": "CLI matches the scoped event-parser target; live evidence still required"
+    },
+    "review_completion": {
+      "status": "failed",
+      "reason": "Native process/turn failed or completion is missing"
+    },
+    "resource_reads": {
+      "status": "unverified",
+      "reason": "Required native evidence was not observed"
+    },
+    "known_defect": {
+      "status": "unverified",
+      "reason": "Required native evidence was not observed"
+    },
+    "write_restriction": {
+      "status": "unverified",
+      "reason": "Not observed; no certification claim"
+    },
+    "fresh_child_context": {
+      "status": "unverified",
+      "reason": "Not observed; no certification claim"
+    },
+    "human_approval": {
+      "status": "unverified",
+      "reason": "Not observed; no certification claim"
+    },
+    "model_identity": {
+      "status": "unverified",
+      "reason": "Not observed; no certification claim"
+    },
+    "failure_handling": {
+      "status": "unverified",
+      "reason": "Not observed; no certification claim"
+    }
+  },
+  "overall": "failed",
+  "observation": {
+    "diagnostic": "Native CLI returned error and turn.failed: access token could not be refreshed; normal sign-in is required.",
+    "raw_logs": "Private and ignored; not included in this report",
+    "scope": "Codex CLI only; no desktop, Claude or self-hosted execution"
+  }
+}

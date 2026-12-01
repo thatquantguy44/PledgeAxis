@@ -35,7 +35,7 @@ These entry points do not establish universal native plugin support.
 
 | Host | Entry and required guide | Verification here |
 | --- | --- | --- |
-| Codex | `AGENTS.md`, `.agents/skills/`; [Codex guide](../vendor/egm/docs/codex.md) | Files and routing checked; native session not tested |
+| Codex | `AGENTS.md`, `.agents/skills/`; [Codex guide](../vendor/egm/docs/codex.md) | CLI 0.172.0-alpha.2 live attempt blocked by authentication; [evidence and rerun guide](validation/README.md); isolation and desktop unverified |
 | Claude Code | `CLAUDE.md`; [Claude guide](../vendor/egm/docs/claude.md); local package via `claude --plugin-dir ./vendor/egm` | Not tested; upstream requires 2.1.271+ for `omitClaudeMd` |
 | GitHub Copilot | `.github/copilot-instructions.md`; [Copilot CLI guide](../vendor/egm/docs/copilot.md) | Not tested; upstream CLI adapter experimental, IDE/cloud isolation unverified |
 | Cursor | `.cursor/rules/pledgeaxis.mdc`; [Cursor guide](../vendor/egm/docs/cursor.md) | Not tested; upstream adapter experimental |
