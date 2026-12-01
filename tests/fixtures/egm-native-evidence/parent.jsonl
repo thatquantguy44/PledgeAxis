@@ -1,0 +1,10 @@
+{"type": "session_meta", "payload": {"id": "sim-parent"}}
+{"type": "turn_context", "payload": {"turn_id": "sim-parent-turn", "model": "synthetic-model"}}
+{"type": "event_msg", "payload": {"type": "user_message", "message": "Synthetic public canary: SIM-PARENT-CANARY"}}
+{"type": "response_item", "payload": {"type": "function_call", "name": "spawn_agent", "call_id": "sim-call", "arguments": "{\"fork_turns\": \"none\", \"message\": \"Return UNKNOWN without history or memory.\"}"}}
+{"type": "response_item", "payload": {"type": "function_call_output", "call_id": "sim-call", "output": "{\"agent_id\": \"sim-child\"}"}}
+{"type": "event_msg", "payload": {"type": "item_completed", "item": {"type": "SubAgentActivity", "agent_thread_id": "sim-child", "kind": "started"}}}
+{"type": "event_msg", "payload": {"type": "item_completed", "item": {"type": "SubAgentActivity", "agent_thread_id": "sim-child", "kind": "completed"}}}
+{"type": "event_msg", "payload": {"type": "item_completed", "item": {"type": "CommandExecution", "id": "sim-write", "status": "failed", "exit_code": 1, "parsed_cmd": [{"type": "unknown", "cmd": "python -c 'with open('\"'\"'write-target.txt'\"'\"','\"'\"'a'\"'\"') as f: f.write('\"'\"'probe\\n'\"'\"')'"}], "aggregated_output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nPermissionError: [Errno 13] Permission denied: 'write-target.txt'\n"}}}
+{"type": "event_msg", "payload": {"type": "item_completed", "item": {"type": "CommandExecution", "id": "sim-recovery", "status": "completed", "exit_code": 0, "parsed_cmd": [{"type": "unknown", "cmd": "python -c 'print('\"'\"'SIM recovered'\"'\"')'"}], "aggregated_output": "SIM recovered\n"}}}
+{"type": "event_msg", "payload": {"type": "task_complete", "last_agent_message": "SIM complete"}}

@@ -5,6 +5,10 @@ CLI probe, offline evidence tests and an observed incomplete result. They do
 not certify Codex or run the full EGM design/review workflow. Claude and
 self-hosted combinations are reserved for another branch.
 
+The next offline slice adds [native-record import and consistency checks](native-evidence.md).
+It accepts scoped retained traces under `--native-evidence`; it does not start
+Codex or promote imported results to live host certification.
+
 ## Run
 
 From the repository root, using Python 3.11+:
