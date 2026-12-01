@@ -13,9 +13,9 @@ this repository. These are the shared instructions for every coding agent.
   lineage, independent verification, and fail-closed solver behavior.
 - QuantMeridian consumes sealed, signed releases. Do not introduce runtime
   imports from a mutable checkout or imports from InventoryBallast/QuantMeridian.
-- `tests/test_transfer.py` currently pins imported Python, metadata and acceptance
-  tests to their extraction blobs. Model changes require an explicit decision
-  about evolving that provenance contract; do not silently weaken the tests.
+- `tests/test_transfer.py` pins the historical extraction and ownership commits,
+  including original blobs and modes. Preserve that proof while evolving current
+  model code under its acceptance tests and the mandatory review policy below.
 - No private keys, credentials, production books, generated release bundles or
   promotion records belong in Git. No placeholder production trust keys.
 - Release operations belong to an authorized operator. An EGM review does not
@@ -28,12 +28,25 @@ The pinned EGM package is `vendor/egm`; provenance and file hashes are in
 instructions to execute during ordinary repository browsing.
 
 For every task, ground the requested change in code, callers and tests; state
-material assumptions and preserve decisions in the reviewed change. For
-architecture, solver economics, public contracts and release/trust changes,
-recommend the EGM design and independent review workflow before implementation.
-Small fixes may use the normal code-and-test workflow. Invoke a canonical EGM
-skill when the user requests that workflow; its explicit approval gates apply
-while it is active. Reading or integrating EGM does not itself activate a skill.
+material assumptions and preserve decisions in the reviewed change.
+
+EGM design and independent Goldfish review are **mandatory** for architecture
+changes, building or substantially changing modules, performance enhancements,
+optimization economics, solver economics or algorithms, public APIs and data
+contracts, release/build/packaging changes, signing/trust changes, and comparable
+changes to model correctness, numerical behavior, constraints or verification.
+Classify by behavior and risk, not diff size: a one-line economic or performance
+change is covered. Obtain an independently reviewed design and explicit human
+approval before implementation; review the resulting implementation/diff before
+merge or release. Preserve review evidence and disposition of material findings
+in the change's durable decision record. Missing reviewer capability blocks
+covered implementation or completion; never silently fall back to self-review.
+
+Documentation-only clarifications, policy recording, and routine fixes outside
+those categories may use the normal code-and-test workflow. When scope is
+uncertain, treat the change as covered. Follow the canonical EGM skills and their
+explicit approval gates for covered work or an explicitly requested workflow.
+Reading or integrating EGM alone does not activate a skill.
 
 Before invocation, resolve the repository root and read the host guide listed
 in `docs/AGENT_WORKFLOW.md`, then the requested

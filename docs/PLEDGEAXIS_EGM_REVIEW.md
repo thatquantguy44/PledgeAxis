@@ -50,3 +50,27 @@ signed promotion were not run. Follow the host-specific verification guidance
 in [the integration guide](AGENT_WORKFLOW.md) before claiming those capabilities.
 The package lock detects file drift; it is not a signature or an upstream trust
 attestation.
+
+## Approved follow-up decisions (2026-12-01)
+
+The repository owner approved separating historical provenance from forward
+model development. `tests/test_transfer.py` now checks the fixed extraction and
+ownership commits, including their ancestry, original blobs and modes; it no
+longer requires HEAD's model bytes to remain frozen. The current optimizer
+acceptance suite and release checks continue to validate current behavior.
+A disposable-clone regression demonstrates that a later model revision passes
+the history checks while misrepresenting changed bytes as the ownership baseline
+fails. This resolves finding 5 above; the original finding records the initial
+review state.
+
+The owner also made EGM review mandatory for architecture, module building,
+performance enhancements, optimization and solver economics, release changes,
+and comparable material changes. `AGENTS.md` and `AGENT_WORKFLOW.md` now require
+an independently reviewed design and human approval before implementation, plus
+implementation/diff review before merge or release. Missing independent reviewer
+capability is a blocker for covered work. Documentation/policy recording and
+routine fixes outside the covered categories retain the ordinary workflow.
+
+These decisions are implemented as repository instructions and provenance tests;
+they do not configure GitHub branch protection. Native host validation and EGM
+update ownership/source remain open.

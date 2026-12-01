@@ -63,6 +63,22 @@ can be established. Do not emulate reviewers in the parent conversation.
 
 ## Choosing a workflow
 
+EGM design and fresh-context Goldfish review are mandatory for architecture,
+module construction or substantial module changes, performance enhancements,
+optimization and solver economics, solver algorithms, public APIs/data contracts,
+release/build/packaging, signing/trust, and comparable correctness, constraint,
+numerical or verification changes. This applies regardless of diff size.
+Review the design and obtain explicit human approval before implementation;
+review the resulting implementation/diff before merge or release. Record the
+reviewed scope/revision, findings, their resolution and approval in a durable
+decision record linked from the change. Unavailable or incomplete independent
+review blocks covered implementation or completion; it is not a waiver.
+
+Documentation clarifications, policy recording, and routine fixes outside the
+covered categories may proceed with ordinary code review and tests. Treat
+uncertain scope as covered. This is an agent instruction policy, not a claim
+that GitHub branch protection or automated review enforcement is configured.
+
 | Task | Canonical skill |
 | --- | --- |
 | Explore requirements and trade-offs | `egm-brainstorm` |
@@ -75,8 +91,8 @@ can be established. Do not emulate reviewers in the parent conversation.
 | Reconstruct documentation from code | `egm-bootstrap` |
 
 Read the selected skill rather than treating this table as its procedure.
-Canonical workflows may require additional human approval pauses. Ordinary
-coding tasks do not automatically activate those workflows. A review or draft
+Canonical workflows may require additional human approval pauses. Tasks covered
+by the mandatory policy must use the appropriate workflow. A review or draft
 does not grant authority to implement, promote, or deploy changes.
 
 Session artifacts go in `.egm/`; use a separate subfolder via an explicit
