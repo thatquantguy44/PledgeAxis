@@ -1,0 +1,6 @@
+{
+  "source": "SIM",
+  "currency": "USD",
+  "call_usd": 100,
+  "eligible_inventory_usd": 60
+}
